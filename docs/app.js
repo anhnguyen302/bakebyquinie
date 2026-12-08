@@ -55,7 +55,7 @@ const PRODUCTS = [
   {
     id: 'cookie',
     name: 'Chocolate Chip Cookies',
-    blurb: 'Big, with crisp edges, soft middles and probably too many chocolate chips. On purpose.',
+    blurb: 'Big, with crisp edges, soft middles and probably too many chocolate chips.',
     photo: 'images/cookies.jpg',
     art: 'cookie',
     optionLabel: 'How many',
@@ -103,7 +103,7 @@ const PRODUCTS = [
   {
     id: 'banana',
     name: 'Banana Bread',
-    blurb: 'Soft, moist and a little cinnamon-y. The best thing that can happen to a too-brown banana.',
+    blurb: 'Soft, moist and a little cinnamon-y. The best thing that can happen to a browned banana.',
     photo: 'images/banana-bread.jpg',
     art: 'loaf',
     optionLabel: 'Size',
