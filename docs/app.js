@@ -66,7 +66,7 @@ const PRODUCTS = [
     ],
     addons: [],
     ingredients: ['all-purpose flour', 'butter', 'brown sugar', 'sugar', 'eggs', 'semi-sweet chocolate chips', 'vanilla extract', 'baking soda', 'salt'],
-    contains: ['Wheat', 'Milk', 'Eggs', 'Soy'],
+    contains: ['Wheat', 'Milk', 'Eggs'],
   },
   {
     id: 'crinkle',
@@ -98,7 +98,7 @@ const PRODUCTS = [
     ],
     addons: [],
     ingredients: ['butter', 'sugar', 'eggs', 'semi-sweet chocolate', 'unsweetened cocoa powder', 'all-purpose flour', 'vanilla extract', 'salt'],
-    contains: ['Wheat', 'Milk', 'Eggs', 'Soy'],
+    contains: ['Wheat', 'Milk', 'Eggs'],
   },
   {
     id: 'banana',
@@ -112,14 +112,17 @@ const PRODUCTS = [
       { id: 'mini', label: 'Mini loaf', note: 'snack size', price: 5, cap: 'mini', units: 1, photo: 'images/banana-bread-mini.jpg' },
     ],
     addons: [
-      { id: 'walnuts', label: 'Walnuts', price: 2, ingredient: 'walnuts', contains: 'Tree nuts (walnuts)' },
-      { id: 'chips', label: 'Chocolate chips', price: 2, ingredient: 'semi-sweet chocolate chips', contains: 'Soy' },
+      { id: 'almonds', label: 'Almonds', price: 2, ingredient: 'almonds', nut: 'almonds' },
+      { id: 'walnuts', label: 'Walnuts', price: 2, ingredient: 'walnuts', nut: 'walnuts' },
+      { id: 'raisins', label: 'Raisins', price: 2, ingredient: 'raisins' },
+      { id: 'chips', label: 'Chocolate chips', price: 2, ingredient: 'semi-sweet chocolate chips' },
     ],
     ingredients: ['ripe bananas', 'all-purpose flour', 'sugar', 'brown sugar', 'butter', 'eggs', 'baking soda', 'salt', 'vanilla extract', 'cinnamon'],
     contains: ['Wheat', 'Milk', 'Eggs'],
   },
 ];
 
+const KITCHEN_NOTE = 'Made in a kitchen that also uses almonds and walnuts.';
 const CAP_NAMES = { full: 'full loaves', mini: 'mini loaves', cookies: 'cookies', brownies: 'brownies' };
 const MAX_QTY = 12;
 
@@ -379,7 +382,10 @@ function openSheet(p, showIngredients = false) {
           <label class="check"><input type="checkbox" name="sheet-addon" value="${a.id}"><span>${esc(a.label)}</span></label>`).join('')}
       </div>
     </fieldset>` : ''}
-    <p class="contains"><span class="contains-label">Contains</span><span data-contains></span></p>
+    <div>
+      <p class="contains"><span class="contains-label">Contains</span><span data-contains></span></p>
+      <p class="kitchen-note">${esc(KITCHEN_NOTE)}</p>
+    </div>
     <details class="ingredients"${showIngredients ? ' open' : ''}>
       <summary>Ingredients</summary>
       <p data-ingredients></p>
@@ -421,8 +427,10 @@ function updateSheet() {
   const unit = v.price + addons.reduce((sum, a) => sum + a.price, 0);
   $('[data-add-price]', sheet).textContent = money(unit * qty);
 
-  const contains = [...new Set([...p.contains, ...addons.map((a) => a.contains)])];
-  $('[data-contains]', sheet).textContent = contains.join(', ');
+  const contains = [...p.contains, ...addons.map((a) => a.contains).filter(Boolean)];
+  const nuts = addons.map((a) => a.nut).filter(Boolean);
+  if (nuts.length) contains.push(`Tree nuts (${nuts.join(', ')})`);
+  $('[data-contains]', sheet).textContent = [...new Set(contains)].join(', ');
   const ingredients = [...p.ingredients, ...addons.map((a) => a.ingredient).filter((i) => !p.ingredients.includes(i))];
   $('[data-ingredients]', sheet).textContent = `${cap1(ingredients.join(', '))}.`;
 }
