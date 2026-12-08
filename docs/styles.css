@@ -228,6 +228,9 @@ a:hover { color: var(--brown-dark); }
 .photo-art { width: 70%; height: auto; aspect-ratio: 4 / 3; transition: transform .4s; }
 .photo-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .photo.has-photo .photo-art, .photo.has-photo .photo-tag { display: none; }
+/* top polaroid slideshow: photos fade into each other */
+.photo .slide { opacity: 0; transition: opacity .9s ease; }
+.photo .slide.is-on { opacity: 1; }
 .photo-tag {
   position: absolute; left: 12px; bottom: 12px;
   padding: 4px 12px;

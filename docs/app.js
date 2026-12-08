@@ -254,6 +254,38 @@ function loadPhoto(box, src) {
 }
 
 /* ==========================================================================
+   Top polaroid: shows each product photo in turn, switching every 5 seconds.
+   ========================================================================== */
+const HERO_SLIDE_MS = 5000;
+
+function setupHeroSlides() {
+  const box = $('#heroSlides');
+  if (!box) return;
+  for (const p of PRODUCTS) {
+    const img = new Image();
+    img.className = 'photo-img slide';
+    img.alt = '';
+    img.decoding = 'async';
+    img.onload = () => {
+      box.classList.add('has-photo');
+      if (!$('.slide.is-on', box)) img.classList.add('is-on');
+    };
+    img.onerror = () => img.remove(); // no photo for this product yet: skip it
+    img.src = p.photo;
+    box.append(img);
+  }
+  // People who turn on "reduce motion" on their phone get one still photo.
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  setInterval(() => {
+    const ready = $$('.slide', box).filter((i) => i.complete && i.naturalWidth > 0);
+    if (ready.length < 2) return;
+    const now = ready.findIndex((i) => i.classList.contains('is-on'));
+    ready.forEach((i) => i.classList.remove('is-on'));
+    ready[(now + 1) % ready.length].classList.add('is-on');
+  }, HERO_SLIDE_MS);
+}
+
+/* ==========================================================================
    Menu: swipeable cards. "Add to order" and "Ingredients" open the panel.
    To add a new cookie type, add an entry to PRODUCTS (it gets its own card).
    ========================================================================== */
@@ -875,7 +907,7 @@ function init() {
   window.addEventListener('scroll', checkOrderInView, { passive: true });
   window.addEventListener('resize', checkOrderInView);
 
-  $$('.hello [data-photo]').forEach((box) => loadPhoto(box, box.dataset.photo));
+  setupHeroSlides();
 
   // Days move forward at 8 PM and midnight; refresh the choices every few minutes.
   setInterval(() => { renderDates(); updateDates(); }, 5 * 60 * 1000);
