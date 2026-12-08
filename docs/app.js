@@ -11,7 +11,7 @@ const SETTINGS = {
   orderEndpoint: 'https://script.google.com/macros/s/AKfycbyPWbrQx0xKXmYVrgFisoRvWegJv6AG8rAHHBtL5uba4PQ2Pi6mwct1TXhaPshTZRM/exec',
 
   links: {
-    instagram: '', // e.g. 'https://instagram.com/yourbakery'
+    instagram: 'https://www.instagram.com/bakebyquinie/',
     facebook: '',  // e.g. 'https://facebook.com/yourbakery'
     email: '',     // e.g. 'hello@yourbakery.com'
   },
