@@ -55,7 +55,7 @@ const PRODUCTS = [
   {
     id: 'cookie',
     name: 'Chocolate Chip Cookies',
-    blurb: 'Big, with crisp edges, soft middles and probably too many chocolate chips.',
+    blurb: 'Big, with crisp edges, soft middles and a chocolate chip overload.',
     photo: 'images/cookies.jpg',
     art: 'cookie',
     optionLabel: 'How many',
