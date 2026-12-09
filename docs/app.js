@@ -109,7 +109,7 @@ const PRODUCTS = [
     optionLabel: 'Size',
     variants: [
       { id: 'full', label: 'Full loaf', note: 'about 10 slices', price: 15, cap: 'full', units: 1 },
-      { id: 'mini', label: 'Mini loaf', note: 'snack size', price: 4, cap: 'mini', units: 1, photo: 'images/banana-bread-mini.jpg' },
+      { id: 'mini', label: 'Mini loaf', note: 'snack size', price: 4, addonPrice: 1, cap: 'mini', units: 1, photo: 'images/banana-bread-mini.jpg' },
     ],
     addons: [
       { id: 'almonds', label: 'Almonds', price: 2, ingredient: 'almonds', nut: 'almonds' },
@@ -177,11 +177,14 @@ function bookableDates() {
 
 function findProduct(id) { return PRODUCTS.find((p) => p.id === id); }
 
+/** Add-ins can cost less on a smaller size (e.g. +$1 on a mini loaf instead of +$2). */
+const addonPrice = (v, a) => (v.addonPrice ?? a.price);
+
 function lineInfo(line) {
   const p = findProduct(line.productId);
   const v = p.variants.find((x) => x.id === line.variantId);
   const addons = p.addons.filter((a) => line.addonIds.includes(a.id));
-  const unit = v.price + addons.reduce((sum, a) => sum + a.price, 0);
+  const unit = v.price + addons.reduce((sum, a) => sum + addonPrice(v, a), 0);
   const detail = [v.label, ...addons.map((a) => a.label.toLowerCase())].join(' + ');
   return { p, v, addons, unit, detail, label: `${p.name} (${detail})`, total: unit * line.qty };
 }
@@ -376,7 +379,7 @@ function openSheet(p, showIngredients = false) {
     </fieldset>
     ${p.addons.length ? `
     <fieldset class="opt">
-      <legend>Add-ins <span class="legend-note">+${price(p.addons[0].price)} each</span></legend>
+      <legend>Add-ins <span class="legend-note" data-addon-note>+${price(p.addons[0].price)} each</span></legend>
       <div class="checks">
         ${p.addons.map((a) => `
           <label class="check"><input type="checkbox" name="sheet-addon" value="${a.id}"><span>${esc(a.label)}</span></label>`).join('')}
@@ -424,8 +427,10 @@ function updateSheet() {
   const { variantId, addonIds, qty } = readSheet();
   const v = p.variants.find((x) => x.id === variantId);
   const addons = p.addons.filter((a) => addonIds.includes(a.id));
-  const unit = v.price + addons.reduce((sum, a) => sum + a.price, 0);
+  const unit = v.price + addons.reduce((sum, a) => sum + addonPrice(v, a), 0);
   $('[data-add-price]', sheet).textContent = money(unit * qty);
+  const note = $('[data-addon-note]', sheet);
+  if (note) note.textContent = `+${price(addonPrice(v, p.addons[0]))} each`;
 
   const contains = [...p.contains, ...addons.map((a) => a.contains).filter(Boolean)];
   const nuts = addons.map((a) => a.nut).filter(Boolean);
