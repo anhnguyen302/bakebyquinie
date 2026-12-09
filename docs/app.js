@@ -25,7 +25,7 @@ const SETTINGS = {
 
   // Most you'll bake per day. Once the Google Sheet is connected, the Sheet's numbers win.
   // All cookie kinds share the cookie limit.
-  dailyLimits: { full: 6, mini: 12, cookies: 48, brownies: 18 },
+  dailyLimits: { full: 6, mini: 12, cookies: 48, brownies: 32 },
 
   // Delivery area: 60607 and nearby, about 2–3 miles max.
   deliveryZips: {
@@ -92,9 +92,9 @@ const PRODUCTS = [
     art: 'brownie',
     optionLabel: 'How many',
     variants: [
-      { id: 'single', label: 'Single', note: '1 brownie', price: 3.5, cap: 'brownies', units: 1 },
-      { id: 'six', label: '6-pack', price: 19, cap: 'brownies', units: 6 },
-      { id: 'pan', label: 'Whole pan', note: '9 big squares', price: 28, cap: 'brownies', units: 9 },
+      { id: 'single', label: 'Single', note: '1 brownie', price: 2.5, cap: 'brownies', units: 1 },
+      { id: 'six', label: '6-pack', price: 13, cap: 'brownies', units: 6 },
+      { id: 'pan', label: 'Whole pan', note: '16 squares', price: 30, cap: 'brownies', units: 16 },
     ],
     addons: [],
     ingredients: ['butter', 'sugar', 'eggs', 'semi-sweet chocolate', 'unsweetened cocoa powder', 'all-purpose flour', 'vanilla extract', 'salt'],

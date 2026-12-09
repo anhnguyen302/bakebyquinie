@@ -17,7 +17,7 @@ const GRACE_MINUTES = 10;          // someone who started ordering at 7:59 PM st
 const BOOKING_DAYS = 14;
 const SLOTS = ['3–4 PM', '4–5 PM', '5–6 PM', '6–7 PM', '7–8 PM'];
 const CAPS = ['full', 'mini', 'cookies', 'brownies'];
-const DEFAULT_LIMITS = { full: 6, mini: 12, cookies: 48, brownies: 18 };
+const DEFAULT_LIMITS = { full: 6, mini: 12, cookies: 48, brownies: 32 };
 const STATUSES = ['New', 'Confirmed', 'Done', 'Cancelled'];
 
 const ORDERS = 'Orders';
