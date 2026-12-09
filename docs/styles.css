@@ -22,6 +22,7 @@
   --shadow:    0 2px 4px rgba(62, 42, 30, .05), 0 24px 40px -22px rgba(62, 42, 30, .45);
 
   --font-hand: "Caveat", "Bradley Hand", "Segoe Print", cursive;
+  --font-brand: "Gochi Hand", "Caveat", "Bradley Hand", cursive;
   --font-body: "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --header-h: 64px;
 
@@ -134,7 +135,7 @@ a:hover { color: var(--brown-dark); }
 .brand {
   display: inline-flex; align-items: center; gap: 10px;
   color: var(--ink); text-decoration: none;
-  font: 700 1.9rem/1 var(--font-hand);
+  font: 400 1.9rem/1 var(--font-brand);
 }
 .brand:hover { color: var(--ink); }
 .brand-mark { width: 34px; height: 34px; flex: none; transform: rotate(-8deg); }
