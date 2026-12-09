@@ -60,9 +60,9 @@ const PRODUCTS = [
     art: 'cookie',
     optionLabel: 'How many',
     variants: [
-      { id: 'single', label: 'Single', note: '1 cookie', price: 3.5, cap: 'cookies', units: 1 },
-      { id: 'six', label: '6-pack', price: 18, cap: 'cookies', units: 6 },
-      { id: 'dozen', label: 'Dozen', price: 32, cap: 'cookies', units: 12 },
+      { id: 'single', label: 'Single', note: '1 cookie', price: 3, cap: 'cookies', units: 1 },
+      { id: 'six', label: '6-pack', price: 16, cap: 'cookies', units: 6 },
+      { id: 'dozen', label: 'Dozen', price: 30, cap: 'cookies', units: 12 },
     ],
     addons: [],
     ingredients: ['all-purpose flour', 'butter', 'brown sugar', 'sugar', 'eggs', 'semi-sweet chocolate chips', 'vanilla extract', 'baking soda', 'salt'],
