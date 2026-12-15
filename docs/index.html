@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <!-- Security: only this site's own scripts can run (no inline or injected code). -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://script.google.com https://script.googleusercontent.com; base-uri 'none'; form-action 'none'; object-src 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>bakebyquinie · Home-Baked Cookies</title>
   <meta name="description" content="Cookies, brownies and banana bread baked to order by a uni student in Chicago's West Loop (60607). Pickup or delivery nearby. Pay when you get it.">
@@ -10,13 +12,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&amp;family=Gochi+Hand&amp;family=Nunito:wght@400;600;700;800&amp;display=swap">
-  <link rel="stylesheet" href="styles.css?v=2026-12-09f">
-  <script src="app.js?v=2026-12-09f" defer></script>
+  <link rel="stylesheet" href="styles.css?v=2026-12-15a">
+  <script src="frame-guard.js?v=2026-12-15a"></script>
+  <script src="app.js?v=2026-12-15a" defer></script>
 </head>
 <body>
 
   <!-- Drawings, doodles and icons -->
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
     <symbol id="art-loaf" viewBox="0 0 240 180">
       <ellipse cx="120" cy="152" rx="92" ry="10" fill="#D4B48C" opacity=".45"/>
       <path d="M34 90c0-34 36-50 86-50s86 16 86 50v40c0 10-7 16-17 16H51c-10 0-17-6-17-16z" fill="#FFFBF5" stroke="#8B5A2B" stroke-width="4"/>

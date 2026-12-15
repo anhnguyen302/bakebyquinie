@@ -36,6 +36,12 @@
 
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 
+/* Clickjacking guard: nothing shows until frame-guard.js confirms this page
+   is not inside another site's frame. */
+html:not(.top-window) body { display: none !important; }
+
+.sprite { position: absolute; }
+
 body {
   margin: 0;
   background-color: var(--bg);
