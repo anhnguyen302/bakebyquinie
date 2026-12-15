@@ -108,8 +108,8 @@ const PRODUCTS = [
     art: 'loaf',
     optionLabel: 'Size',
     variants: [
-      { id: 'full', label: 'Full loaf', note: 'about 10 slices', price: 15, cap: 'full', units: 1 },
-      { id: 'mini', label: 'Mini loaf', note: 'snack size', price: 4, addonPrice: 1, cap: 'mini', units: 1, photo: 'images/banana-bread-mini.jpg' },
+      { id: 'full', label: 'Full loaf', note: 'about 10 slices', price: 12, cap: 'full', units: 1 },
+      { id: 'mini', label: 'Mini loaf', note: 'half loaf, about 5 slices', price: 6, addonPrice: 1, cap: 'mini', units: 1, photo: 'images/banana-bread-mini.jpg' },
     ],
     addons: [
       { id: 'almonds', label: 'Almonds', price: 2, ingredient: 'almonds', nut: 'almonds' },
