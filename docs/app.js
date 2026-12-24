@@ -70,8 +70,8 @@ const PRODUCTS = [
   },
   {
     id: 'crinkle',
-    name: 'Chocolate Crinkle Cookies',
-    blurb: 'Fudgy chocolate cookies rolled in powdered sugar until they crackle. Wear dark clothes at your own risk.',
+    name: 'Crinkle Cookies',
+    blurb: 'Fudgy cookies rolled in powdered sugar until they crackle. Chocolate, red velvet or matcha. Wear dark clothes at your own risk.',
     photo: 'images/crinkle-cookies.jpg',
     art: 'crinkle',
     optionLabel: 'How many',
@@ -81,6 +81,12 @@ const PRODUCTS = [
       { id: 'dozen', label: 'Dozen', price: 28, cap: 'cookies', units: 12 },
     ],
     addons: [],
+    // Flavors: one per pack. Each can have its own photo, e.g. photo: 'images/crinkle-matcha.jpg'.
+    flavors: [
+      { id: 'chocolate', label: 'Chocolate' },
+      { id: 'redvelvet', label: 'Red velvet', ingredients: ['all-purpose flour', 'sugar', 'unsweetened cocoa powder', 'eggs', 'vegetable oil', 'red food coloring', 'baking powder', 'vanilla extract', 'salt', 'powdered sugar'] },
+      { id: 'matcha', label: 'Matcha', ingredients: ['all-purpose flour', 'sugar', 'matcha powder', 'eggs', 'vegetable oil', 'baking powder', 'vanilla extract', 'salt', 'powdered sugar'] },
+    ],
     ingredients: ['all-purpose flour', 'sugar', 'unsweetened cocoa powder', 'eggs', 'vegetable oil', 'baking powder', 'vanilla extract', 'salt', 'powdered sugar'],
     contains: ['Wheat', 'Eggs'],
   },
@@ -130,7 +136,7 @@ const MAX_QTY = 12;
    State
    ========================================================================== */
 const state = {
-  cart: [],          // { key, productId, variantId, addonIds: [], qty }
+  cart: [],          // { key, productId, flavorId, variantId, addonIds: [], qty }
   limits: { ...SETTINGS.dailyLimits },
   booked: {},        // { '2026-11-29': { full: 2, mini: 0, cookies: 12 } }
   dates: [],         // ISO dates customers can pick
@@ -180,12 +186,16 @@ function findProduct(id) { return PRODUCTS.find((p) => p.id === id); }
 /** Add-ins can cost less on a smaller size (e.g. +$1 on a mini loaf instead of +$2). */
 const addonPrice = (v, a) => (v.addonPrice ?? a.price);
 
+const findFlavor = (p, id) => (p.flavors || []).find((f) => f.id === id);
+
 function lineInfo(line) {
   const p = findProduct(line.productId);
+  const f = findFlavor(p, line.flavorId);
   const v = p.variants.find((x) => x.id === line.variantId);
   const addons = p.addons.filter((a) => line.addonIds.includes(a.id));
   const unit = v.price + addons.reduce((sum, a) => sum + addonPrice(v, a), 0);
-  const detail = [v.label, ...addons.map((a) => a.label.toLowerCase())].join(' + ');
+  const size = [v.label, ...addons.map((a) => a.label.toLowerCase())].join(' + ');
+  const detail = f ? `${f.label}, ${size}` : size;
   return { p, v, addons, unit, detail, label: `${p.name} (${detail})`, total: unit * line.qty };
 }
 
@@ -367,6 +377,18 @@ function openSheet(p, showIngredients = false) {
   loadPhoto(thumb, p.photo);
 
   $('#sheetBody').innerHTML = `
+    ${p.flavors ? `
+    <fieldset class="opt">
+      <legend>Flavor</legend>
+      <div class="segmented">
+        ${p.flavors.map((f, i) => `
+          <label>
+            <input type="radio" name="sheet-flavor" value="${f.id}"${i === 0 ? ' checked' : ''}>
+            <span><b>${esc(f.label)}</b></span>
+          </label>`).join('')}
+      </div>
+      <p class="opt-hint">One flavor per pack. Want a mix? Add another pack, or ask in the notes.</p>
+    </fieldset>` : ''}
     <fieldset class="opt">
       <legend>${esc(p.optionLabel)}</legend>
       <div class="segmented">
@@ -414,6 +436,7 @@ function closeSheet() {
 function readSheet() {
   const sheet = $('#productSheet');
   return {
+    flavorId: $('[name="sheet-flavor"]:checked', sheet)?.value || '',
     variantId: $('[name="sheet-variant"]:checked', sheet).value,
     addonIds: $$('[name="sheet-addon"]:checked', sheet).map((i) => i.value),
     qty: clampQty(+$('[data-qty]', sheet).value),
@@ -424,31 +447,37 @@ function updateSheet() {
   const p = sheetProduct;
   if (!p) return;
   const sheet = $('#productSheet');
-  const { variantId, addonIds, qty } = readSheet();
+  const { flavorId, variantId, addonIds, qty } = readSheet();
+  const f = findFlavor(p, flavorId);
   const v = p.variants.find((x) => x.id === variantId);
   const addons = p.addons.filter((a) => addonIds.includes(a.id));
   const unit = v.price + addons.reduce((sum, a) => sum + addonPrice(v, a), 0);
   $('[data-add-price]', sheet).textContent = money(unit * qty);
+  const thumb = $('.sheet-thumb', sheet);
+  const photo = f?.photo || p.photo;
+  if (thumb.dataset.want !== photo) { thumb.dataset.fallback = p.photo; loadPhoto(thumb, photo); }
   const note = $('[data-addon-note]', sheet);
   if (note) note.textContent = `+${price(addonPrice(v, p.addons[0]))} each`;
 
-  const contains = [...p.contains, ...addons.map((a) => a.contains).filter(Boolean)];
+  const contains = [...(f?.contains || p.contains), ...addons.map((a) => a.contains).filter(Boolean)];
   const nuts = addons.map((a) => a.nut).filter(Boolean);
   if (nuts.length) contains.push(`Tree nuts (${nuts.join(', ')})`);
   $('[data-contains]', sheet).textContent = [...new Set(contains)].join(', ');
-  const ingredients = [...p.ingredients, ...addons.map((a) => a.ingredient).filter((i) => !p.ingredients.includes(i))];
+  const base = f?.ingredients || p.ingredients;
+  const ingredients = [...base, ...addons.map((a) => a.ingredient).filter((i) => !base.includes(i))];
   $('[data-ingredients]', sheet).textContent = `${cap1(ingredients.join(', '))}.`;
 }
 
 function addFromSheet() {
   const p = sheetProduct;
-  const { variantId, addonIds, qty } = readSheet();
-  const key = [p.id, variantId, ...[...addonIds].sort()].join('|');
+  const { flavorId, variantId, addonIds, qty } = readSheet();
+  const f = findFlavor(p, flavorId);
+  const key = [p.id, ...(f ? [f.id] : []), variantId, ...[...addonIds].sort()].join('|');
   const existing = state.cart.find((l) => l.key === key);
   if (existing) existing.qty = Math.min(99, existing.qty + qty);
-  else state.cart.push({ key, productId: p.id, variantId, addonIds, qty });
+  else state.cart.push({ key, productId: p.id, flavorId: f ? f.id : '', variantId, addonIds, qty });
   closeSheet();
-  toast(`✓ Added ${qty} × ${p.name}`);
+  toast(`✓ Added ${qty} × ${f ? `${f.label} ` : ''}${p.name}`);
   refresh();
 }
 
