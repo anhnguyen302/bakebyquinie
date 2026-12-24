@@ -119,10 +119,10 @@ const PRODUCTS = [
     ],
     ingredients: ['ripe bananas', 'all-purpose flour', 'sugar', 'brown sugar', 'butter', 'eggs', 'baking soda', 'salt', 'vanilla extract', 'cinnamon'],
     contains: ['Wheat', 'Milk', 'Eggs'],
+    kitchenNote: 'Made in a kitchen that also uses almonds and walnuts.',
   },
 ];
 
-const KITCHEN_NOTE = 'Made in a kitchen that also uses almonds and walnuts.';
 const CAP_NAMES = { full: 'full loaves', mini: 'mini loaves', cookies: 'cookies', brownies: 'brownies' };
 const MAX_QTY = 12;
 
@@ -387,7 +387,7 @@ function openSheet(p, showIngredients = false) {
     </fieldset>` : ''}
     <div>
       <p class="contains"><span class="contains-label">Contains</span><span data-contains></span></p>
-      <p class="kitchen-note">${esc(KITCHEN_NOTE)}</p>
+      ${p.kitchenNote ? `<p class="kitchen-note">${esc(p.kitchenNote)}</p>` : ''}
     </div>
     <details class="ingredients"${showIngredients ? ' open' : ''}>
       <summary>Ingredients</summary>
