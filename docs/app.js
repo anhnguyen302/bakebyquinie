@@ -81,11 +81,11 @@ const PRODUCTS = [
       { id: 'dozen', label: 'Dozen', price: 28, cap: 'cookies', units: 12 },
     ],
     addons: [],
-    // Flavors: one per pack. Each can have its own photo, e.g. photo: 'images/crinkle-matcha.jpg'.
+    // Flavors: one per pack. Each can have its own photo (shown when the flavor is picked).
     flavors: [
       { id: 'chocolate', label: 'Chocolate' },
-      { id: 'redvelvet', label: 'Red velvet', ingredients: ['all-purpose flour', 'sugar', 'unsweetened cocoa powder', 'eggs', 'vegetable oil', 'red food coloring', 'baking powder', 'vanilla extract', 'salt', 'powdered sugar'] },
-      { id: 'matcha', label: 'Matcha', ingredients: ['all-purpose flour', 'sugar', 'matcha powder', 'eggs', 'vegetable oil', 'baking powder', 'vanilla extract', 'salt', 'powdered sugar'] },
+      { id: 'redvelvet', label: 'Red velvet', photo: 'images/crinkle-redvelvet.jpg', ingredients: ['all-purpose flour', 'sugar', 'unsweetened cocoa powder', 'eggs', 'vegetable oil', 'red food coloring', 'baking powder', 'vanilla extract', 'salt', 'powdered sugar'] },
+      { id: 'matcha', label: 'Matcha', photo: 'images/crinkle-matcha.jpg', ingredients: ['all-purpose flour', 'sugar', 'matcha powder', 'eggs', 'vegetable oil', 'baking powder', 'vanilla extract', 'salt', 'powdered sugar'] },
     ],
     ingredients: ['all-purpose flour', 'sugar', 'unsweetened cocoa powder', 'eggs', 'vegetable oil', 'baking powder', 'vanilla extract', 'salt', 'powdered sugar'],
     contains: ['Wheat', 'Eggs'],
