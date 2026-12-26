@@ -727,6 +727,7 @@ p.field-error { margin-top: 8px; }
   border: 1.5px dashed var(--line-strong); border-radius: var(--radius-sm);
   font-size: .95rem;
 }
+.confirm-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 .confirm-pay code { font: 800 1rem var(--font-body); color: var(--brown-dark); white-space: nowrap; }
 
 /* =========================================================

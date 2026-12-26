@@ -836,7 +836,10 @@ function showConfirmation(orderNumber, order) {
       Paying with Zelle or Venmo? Put <code>${esc(orderNumber)} ${esc(firstName)}</code> in the note.<br>
       Paying cash? Have <strong>${money(order.total)}</strong> ready.
     </p>
-    <button type="button" class="btn btn--ghost" id="newOrderBtn">Place another order</button>`;
+    <div class="confirm-actions">
+      <button type="button" class="btn" id="receiptBtn">Download receipt</button>
+      <button type="button" class="btn btn--ghost" id="newOrderBtn">Place another order</button>
+    </div>`;
 
   $('#orderGrid').hidden = true;
   box.hidden = false;
@@ -844,6 +847,38 @@ function showConfirmation(orderNumber, order) {
   box.focus({ preventScroll: true });
   state.cart = [];
   $('#newOrderBtn').addEventListener('click', resetOrder);
+  setupReceipt(orderNumber, order, firstName);
+}
+
+/** "Download receipt": a picture of the order (first name only, no contact details). */
+function setupReceipt(orderNumber, order, firstName) {
+  const btn = $('#receiptBtn');
+  if (!window.Receipt) { btn.hidden = true; return; }
+  const placed = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'America/Chicago' }).format(new Date());
+  const data = {
+    orderNumber,
+    name: firstName,
+    placed,
+    whenLabel: order.fulfillment === 'delivery' ? 'Delivery' : 'Pickup',
+    when: `${order.dateLabel}, ${order.slot}`,
+    items: order.items.map((i) => ({ qty: i.qty, item: i.item, total: i.lineTotal })),
+    subtotal: order.subtotal,
+    deliveryFee: order.deliveryFee,
+    total: order.total,
+    paid: false,
+  };
+  // Made ahead of time, so tapping the button can open the phone's share sheet right away.
+  let blob = null;
+  const ready = window.Receipt.make(data).then(window.Receipt.toBlob).then((b) => { blob = b; });
+  btn.addEventListener('click', async () => {
+    try {
+      if (!blob) await ready;
+      await window.Receipt.save(blob, window.Receipt.fileName(orderNumber));
+    } catch (err) {
+      console.error(err);
+      toast("Couldn't make the receipt. A screenshot of this page works too!");
+    }
+  });
 }
 
 function resetOrder() {
